@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standardizer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="head-navbar">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-3">
+            <div class="container-fluid">
+          
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+                    <i class="fa-solid fa-bolt text-warning fs-4"></i>
+                    <span>Standardizer</span>
+                </a>
+                  
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+          
+              
+              <div class="collapse navbar-collapse" id="mainNavbar">
+          
+    
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+                  <li class="nav-item">
+                    <a class="nav-link active fw-semibold" href="#">CoA</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link fw-semibold" href="#">Journ  </a>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle fw-semibold" href="#" data-bs-toggle="dropdown">
+                      Admin
+                    </a>
+                    <ul class="dropdown-menu">
+                      <li><a class="dropdown-item" href="#">Users</a></li>
+                      <li><a class="dropdown-item" href="#">Roles</a></li>
+                    </ul>
+                  </li>
+                </ul>
+          
+            
+                <div class="d-flex align-items-center gap-3">
+          
+                    <div class="dropdown">
+                        <a href="#" class="text-decoration-none text-dark dropdown-toggle"
+                           data-bs-toggle="dropdown">
+                           Standardizer Test
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li><a class="dropdown-item" href="#">Profile</a></li>
+                          <li><a id="logout" class="dropdown-item" href="#">Logout</a></li>
+                        </ul>
+                      </div>
+                      
+                      <button class="btn position-relative">
+                        <i class="fa-regular fa-bell fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                          3
+                        </span>
+                      </button>
+                      
+          
+    
+                  <div class="dropdown">
+                    <a href="#" data-bs-toggle="dropdown">
+                        <i class="fa-solid fa-circle-user fs-4 text-dark"></i>
+                      </a>
+              
+                    <ul class="dropdown-menu dropdown-menu-end">
+                      <li><a class="dropdown-item" href="#">Profile</a></li>
+                      <li><a class="dropdown-item" href="#">Logout</a></li>
+                    </ul>
+                  </div>
+          
+                </div>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+    <div class="container-fluid px-4 py-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="filter-buttons" id="filterButtons"></div>
+            <div class="buttons">
+            <button class="btn btn-danger" id="storageBtn">Clear Data</button>
+            <button class="btn btn-success submit-btn" id="submitBtn">Submit</button>
+        </div>
+        </div>
+
+        <div class="status-indicator mb-3">
+            <small class="text-muted" id="lastUpdated"></small>
+        </div>
+
+        <div class="row g-2">
+            <div class="heading d-flex justify-content-between col-12">
+                <div class="col-2 text-center">
+                    <h6>Source Account Structure</h6>
+                </div>
+                <div class="col-7 text-center">
+                    <h6>Likely Destination Account</h6>
+                </div>
+                <div class="col-3 text-center">
+                    <h6>Destination Account Structure</h6>
+                </div>
+            </div>
+            <div class="col-12 col-lg-9">
+                <div class="mapping-table-section">
+                    <div class="table-headers">
+                        <div class="header-col source-header">
+                            <div class="column-header text-white p-2" style="background-color: #00a8e1;">Balance Sheet Accounts</div>
+                        </div>
+                        <div class="header-col middle-header">
+                            <div class="column-header text-center text-white p-2" style="background-color: #4ecdc4; border-radius: 4px 4px 0 0;">Most Likely</div>
+                        </div>
+                        <div class="header-col middle-header-alt">
+                            <div class="column-header text-center text-white p-2" style="background-color: #4ecdc4; border-radius: 4px 4px 0 0;">Likely</div>
+                        </div>
+                        <div class="header-col middle-header-light">
+                            <div class="column-header text-center text-white p-2" style="background-color: #4ecdc4; border-radius: 4px 4px 0 0;">Possible</div>
+                        </div>
+                    </div>
+                    <div class="table-body" id="mappingTableBody"></div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-3">
+                <div class="column-container destination-column">
+                    <div class="column-header destination-header">
+                        <div class="sub-header">Balance Sheet Accounts</div>
+                        <div class="filter-tabs mt-2 p-2" id="destinationFilters"></div>
+                        <div class="search-box mt-2">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search" id="searchDestination">
+                        </div>
+                    </div>
+                    <div class="column-body" id="destinationColumn"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
